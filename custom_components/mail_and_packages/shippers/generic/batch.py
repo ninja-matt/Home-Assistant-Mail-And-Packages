@@ -50,6 +50,13 @@ class GenericBatchMixin:
                 ("_delivering", "_delivered", "_exception")
             ):
                 res.setdefault("_tracking_details", {})[sensor] = list(tracking)
+            if tracking and sensor.endswith("_packages"):
+                # Shipped-only carriers (e.g. UPS ship notifications): forward
+                # the tracking numbers as "<prefix>_shipped" so the
+                # coordinator can register them as in transit.
+                res.setdefault("_tracking_details", {})[
+                    f"{sensor.removesuffix('_packages')}_shipped"
+                ] = list(tracking)
             if pre_filtered and sensor.endswith("_delivered"):
                 res.setdefault("_tracking_details", {})[f"{sensor}_window"] = list(
                     pre_filtered

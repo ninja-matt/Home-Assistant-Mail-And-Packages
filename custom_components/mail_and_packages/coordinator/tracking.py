@@ -203,6 +203,7 @@ def apply_tracking_state(
     for prefix in prefixes:
         if prefix in in_transit_tracking and not (
             f"{prefix}_delivering" in tracking_details
+            or f"{prefix}_shipped" in tracking_details
             or f"{prefix}_exception" in tracking_details
             or f"{prefix}_delivered" in tracking_details
         ):
@@ -213,6 +214,11 @@ def apply_tracking_state(
             )
 
         delivering = list(tracking_details.get(f"{prefix}_delivering", []))
+        shipped = list(tracking_details.get(f"{prefix}_shipped", []))
+        if shipped:
+            delivering = delivering + [
+                tid for tid in shipped if tid not in delivering
+            ]
         delivered = list(tracking_details.get(f"{prefix}_delivered", []))
         delivered_window = list(
             tracking_details.get(f"{prefix}_delivered_window", delivered)

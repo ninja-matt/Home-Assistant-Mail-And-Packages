@@ -451,6 +451,7 @@ SENSOR_DATA = {
         "email": ["mcinfo@ups.com", "pkginfo@ups.com"],
         "subject": [
             "UPS Update: Package Scheduled for Delivery Today",
+            "UPS Update: Package Scheduled for Delivery Tomorrow",
             "UPS Update: Follow Your Delivery on a Live Map",
             "UPS Pre-Arrival: Your Driver is Arriving Soon!",
             "UPS Update: Parcel Scheduled for Delivery Today",
@@ -467,7 +468,13 @@ SENSOR_DATA = {
             "UPS Benachrichtigung bei Ausnahme",
         ],
     },
-    "ups_packages": {},
+    "ups_packages": {
+        "email": ["mcinfo@ups.com", "pkginfo@ups.com"],
+        "subject": [
+            "UPS Ship Notification",
+            "UPS My Choice - Package Has Been Picked Up",
+        ],
+    },
     "ups_tracking": {"pattern": ["1Z?[0-9A-Z]{16}"]},
     # FedEx
     "fedex_delivered": {
