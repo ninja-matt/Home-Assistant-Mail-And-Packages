@@ -163,7 +163,15 @@ async def _execute_single_search(
         return []
 
     if _supports_multisearch(account):
-        return await _execute_multisearch(account, folders, search_query)
+        uids = await _execute_multisearch(account, folders, search_query)
+        if uids:
+            return uids
+        # Some servers advertise MULTISEARCH but return nothing usable
+        # through ESEARCH (e.g. Fastmail/Cyrus); fall back to searching
+        # each folder sequentially so matching mail is still found.
+        _LOGGER.debug(
+            "MULTISEARCH returned no results; falling back to sequential search"
+        )
     return await _execute_sequential_search(account, folders, search_query)
 
 
